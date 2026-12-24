@@ -331,7 +331,7 @@ function dropPack(p){
 
 // Motosiklet
 const bike=new THREE.Group();bike.rotation.order="YXZ";scene.add(bike);
-const paint=std({color:lin(0x2b2e34),emissive:lin(0x0e0f12),metalness:0.5,roughness:0.25}),matte=std({color:lin(0x3a3c41),emissive:lin(0x101113),metalness:0.3,roughness:0.6}),rubber=std({color:lin(0x0c0c0d),roughness:0.85}),chrome=std({color:lin(0x8d9298),metalness:0.9,roughness:0.3});
+const paint=std({color:lin(0x2b2e34),emissive:lin(0x0e0f12),metalness:0.5,roughness:0.25}),matte=std({color:lin(0x3a3c41),emissive:lin(0x101113),metalness:0.3,roughness:0.6}),rubber=std({color:lin(0x0c0c0d),roughness:0.85}),chromeMat=std({color:lin(0x8d9298),metalness:0.9,roughness:0.3});
 const mesh=(geo,m,x,y,z,parent)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;};
 // yandan çizilen profilden gövde parçası: noktalar [z,y]
 function panel(pts,width,m,x=0){
@@ -354,12 +354,12 @@ const wheels=[-0.85,0.8].map(z=>{
   w.children[0].scale.z=wide;
   mesh(new THREE.TorusGeometry(0.245,0.025,8,32),paint,0,0,0,w).rotation.y=Math.PI/2;
   for(let k=0;k<5;k++){const sp=new THREE.Group();sp.rotation.x=k*Math.PI*2/5;w.add(sp);box(0.05,0.24,0.045,paint,0,0.125,0,sp);}
-  for(const x of (z<0?[-0.09,0.09]:[-0.1])) mesh(new THREE.TorusGeometry(0.17,0.022,4,32),chrome,x,0,0,w).rotation.y=Math.PI/2;
+  for(const x of (z<0?[-0.09,0.09]:[-0.1])) mesh(new THREE.TorusGeometry(0.17,0.022,4,32),chromeMat,x,0,0,w).rotation.y=Math.PI/2;
   mesh(new THREE.CylinderGeometry(0.07,0.07,0.26,12),matte,0,0,0,w).rotation.z=Math.PI/2;
   return w;
 });
 for(const x of [-0.15,0.15]){
-  tube([x,0.45,-0.85],[x,0.82,-0.7],0.035,chrome);   // ön amortisör alt
+  tube([x,0.45,-0.85],[x,0.82,-0.7],0.035,chromeMat);   // ön amortisör alt
   tube([x,0.82,-0.7],[x,1.18,-0.55],0.048,paint);    // ön amortisör üst
   tube([x,0.45,0.8],[x*0.9,0.6,0.15],0.045,matte);   // salıncak
   tube([x,0.98,-0.5],[x,0.6,0.15],0.03,matte);       // şasi
@@ -372,7 +372,7 @@ panel([[-1.2,0.83],[-1.02,0.96],[-0.72,0.97],[-0.52,0.82],[-0.62,0.83],[-0.78,0.
 panel([[-0.5,0.92],[-0.46,1.14],[-0.24,1.22],[0.04,1.14],[0.14,0.95],[-0.16,0.84]],0.32,paint);
 for(const x of [-0.2,0.2]){
   panel([[-0.68,0.98],[-0.4,1.08],[-0.12,0.92],[-0.34,0.8],[-0.56,0.62],[-0.6,0.84]],0.04,paint,x);
-  panel([[-0.58,0.9],[-0.4,0.98],[-0.3,0.9],[-0.5,0.86]],0.012,chrome,x*1.2);
+  panel([[-0.58,0.9],[-0.4,0.98],[-0.3,0.9],[-0.5,0.86]],0.012,chromeMat,x*1.2);
 }
 // sele ve sivri kuyruk
 panel([[0.06,0.95],[0.14,0.9],[0.5,0.93],[0.54,1.0],[0.12,1.0]],0.26,rubber);
@@ -386,14 +386,14 @@ box(0.3,0.34,0.44,matte,0,0.6,-0.04,bike);
 for(let k=0;k<4;k++) box(0.34,0.025,0.3,paint,0,0.68+k*0.06,-0.14,bike);
 for(const x of [-0.17,0.17]){
   mesh(new THREE.CylinderGeometry(0.15,0.15,0.05,20),paint,x,0.58,0.04,bike).rotation.z=Math.PI/2;
-  mesh(new THREE.TorusGeometry(0.1,0.012,6,24),chrome,x*1.17,0.58,0.04,bike).rotation.y=Math.PI/2;
+  mesh(new THREE.TorusGeometry(0.1,0.012,6,24),chromeMat,x*1.17,0.58,0.04,bike).rotation.y=Math.PI/2;
 }
 box(0.34,0.34,0.06,matte,0,0.7,-0.43,bike).rotation.x=0.2;
 panel([[-0.5,0.5],[-0.36,0.28],[0.22,0.3],[0.34,0.45],[0.18,0.42],[-0.3,0.4]],0.28,paint);
 // yukarı kalkık egzoz
 tube([0.14,0.36,0.1],[0.2,0.4,0.45],0.045,matte);
 tube([0.2,0.4,0.45],[0.23,0.7,1.02],0.09,paint);
-tube([0.23,0.69,1.0],[0.235,0.73,1.08],0.095,chrome);
+tube([0.23,0.69,1.0],[0.235,0.73,1.08],0.095,chromeMat);
 // far, gösterge, gidon, aynalar
 panel([[-0.95,1.02],[-0.86,1.2],[-0.66,1.24],[-0.6,1.04],[-0.78,0.94]],0.22,paint);
 panel([[-0.78,1.22],[-0.82,1.4],[-0.72,1.38],[-0.66,1.23]],0.16,matte);
@@ -686,7 +686,7 @@ function lock(){
   if(touch) return;
   try{const p=renderer.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}
 }
-$("go").onclick=()=>{sound(0.05,800,0.05);startRainSound();if(over)reset();hush();playing=true;$("screen").style.display="none";$("go").blur();lock();};
+$("go").onclick=()=>{sound(0.05,800,0.05);startRainSound();if(over){reset();return;}hush();playing=true;$("screen").style.display="none";$("go").blur();lock();};
 const pause=()=>{if(playing)show("Duraklatıldı",helpText,"DEVAM ET");};
 document.addEventListener("pointerlockchange",()=>{if(!document.pointerLockElement)pause();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();});
